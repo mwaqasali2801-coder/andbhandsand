@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memon Phones – Official PTA Approved Smartphones Store</title>
+    <meta
+      name="description"
+      content="Shop 100% original PTA-approved iPhone, Samsung, Xiaomi, Oppo, Vivo, Infinix, Tecno & Realme phones with 1-year warranty and nationwide delivery."
+    />
+    <meta property="og:title" content="Memon Phones – Official PTA Approved Smartphones Store" />
+    <meta
+      property="og:description"
+      content="100% original PTA-approved smartphones with 1-year official warranty and fast nationwide delivery across Pakistan."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Locomotive Scroll CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css"
+    />
+
+    <!-- Storefront Styles -->
+    <link rel="stylesheet" href="/css/store.css" />
+  </head>
+  <body>
+    <!-- Page Loader Curtain -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+      <div class="loader-inner">
+        <div class="brand-logo brand-logo--light">
+          <span class="logo-memon">memon</span>
+          <i class="fa-solid fa-mobile-screen logo-icon"></i>
+          <span class="logo-phones">phones</span>
+        </div>
+        <div class="loader-track">
+          <div class="loader-bar" id="loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Cursor (Desktop Pointer) -->
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar" id="announcement-bar">
+      <div class="announcement-viewport">
+        <div class="announcement-text" id="announcement-text">
+          Free delivery across Pakistan on orders over PKR 50,000
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Shopify-Style Header -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-open"
+          aria-label="Open menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="/" class="brand-logo" data-link>
+          <span class="logo-memon">memon</span>
+          <i class="fa-solid fa-mobile-screen logo-icon"></i>
+          <span class="logo-phones">phones</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="/" class="nav-link" data-link>Home</a>
+          <a href="/shop" class="nav-link" data-link>Shop</a>
+          <div class="nav-mega-trigger" id="brands-mega-trigger">
+            <button type="button" class="nav-link nav-link-btn" aria-expanded="false">
+              Brands <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+            <div class="mega-menu" id="brands-mega-menu">
+              <div class="mega-menu-grid" id="mega-brands-grid"></div>
+            </div>
+          </div>
+          <a href="/shop?newArrival=true" class="nav-link" data-link>New Arrivals</a>
+          <a href="/shop?featured=true" class="nav-link" data-link>Deals</a>
+          <a href="/contact" class="nav-link" data-link>Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="search-open-btn"
+            aria-label="Search phones"
+          >
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <a href="/account" class="icon-btn" data-link aria-label="Account">
+            <i class="fa-regular fa-user"></i>
+          </a>
+          <a href="/account?tab=wishlist" class="icon-btn badge-btn" data-link aria-label="Wishlist">
+            <i class="fa-regular fa-heart"></i>
+            <span class="count-badge" id="wishlist-count">0</span>
+          </a>
+          <button
+            type="button"
+            class="icon-btn badge-btn"
+            id="cart-open-btn"
+            aria-label="Open shopping cart"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="count-badge count-badge--green" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Slide-in Drawer -->
+    <div class="drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Menu">
+      <div class="drawer-header">
+        <span class="brand-logo">
+          <span class="logo-memon">memon</span>
+          <i class="fa-solid fa-mobile-screen logo-icon"></i>
+          <span class="logo-phones">phones</span>
+        </span>
+        <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="/" data-link>Home</a>
+        <a href="/shop" data-link>Shop All Phones</a>
+        <a href="/collection/flagship-phones" data-link>Flagship Phones</a>
+        <a href="/collection/gaming-phones" data-link>Gaming Phones</a>
+        <a href="/collection/budget-phones" data-link>Budget Phones</a>
+        <a href="/shop?newArrival=true" data-link>New Arrivals</a>
+        <a href="/track" data-link>Track Order</a>
+        <a href="/account" data-link>My Account</a>
+        <a href="/contact" data-link>Contact Us</a>
+      </nav>
+      <div class="drawer-footer">
+        <a href="/admin" class="btn btn-outline btn-full">Owner / Admin Portal</a>
+      </div>
+    </aside>
+
+    <!-- Live Search Overlay -->
+    <div class="search-overlay" id="search-overlay" aria-hidden="true">
+      <div class="search-overlay-inner">
+        <div class="search-bar-row">
+          <i class="fa-solid fa-magnifying-glass search-bar-icon"></i>
+          <input
+            type="search"
+            id="live-search-input"
+            class="live-search-input"
+            placeholder="Search iPhone 16 Pro Max, Galaxy S24 Ultra, 256GB, Gaming..."
+            autocomplete="off"
+          />
+          <button type="button" class="icon-btn" id="search-close-btn" aria-label="Close search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="search-results" id="live-search-results"></div>
+      </div>
+    </div>
+
+    <!-- Slide-In Cart Drawer -->
+    <div class="drawer-backdrop" id="cart-backdrop" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
+      <div class="drawer-header">
+        <h3>Your Bag (<span id="drawer-cart-count">0</span>)</h3>
+        <button type="button" class="icon-btn" id="cart-close-btn" aria-label="Close cart">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="free-ship-box" id="free-ship-box">
+        <div class="free-ship-text" id="free-ship-text"></div>
+        <div class="free-ship-track">
+          <div class="free-ship-fill" id="free-ship-fill"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-items" id="cart-drawer-items"></div>
+      <div class="cart-drawer-footer">
+        <div class="coupon-inline">
+          <input type="text" id="drawer-coupon-input" placeholder="Coupon code (e.g. MEMON5)" />
+          <button type="button" class="btn btn-dark btn-sm" id="drawer-coupon-apply">Apply</button>
+        </div>
+        <div class="cart-totals">
+          <div class="cart-row">
+            <span>Subtotal</span>
+            <span class="tabular" id="drawer-subtotal">PKR 0</span>
+          </div>
+          <div class="cart-row cart-row--discount hidden" id="drawer-discount-row">
+            <span>Discount (<span id="drawer-coupon-tag"></span>)</span>
+            <span class="tabular text-green" id="drawer-discount">-PKR 0</span>
+          </div>
+        </div>
+        <div class="cart-drawer-actions">
+          <a href="/cart" class="btn btn-outline" data-link id="drawer-view-cart">View Bag</a>
+          <a href="/checkout" class="btn btn-primary" data-link id="drawer-checkout">Checkout</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Quick View Modal -->
+    <div class="modal-backdrop" id="quick-view-modal" aria-hidden="true">
+      <div class="modal-card modal-card--lg" role="dialog" aria-modal="true">
+        <button type="button" class="modal-close icon-btn" id="qv-close" aria-label="Close quick view">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="qv-body"></div>
+      </div>
+    </div>
+
+    <!-- Main Smooth Scroll Container -->
+    <div data-scroll-container id="scroll-container">
+      <main id="app-main" class="app-main"></main>
+
+      <!-- Shopify-Style Footer -->
+      <footer class="site-footer" data-scroll-section>
+        <div class="container footer-grid">
+          <div class="footer-col">
+            <a href="/" class="brand-logo brand-logo--light" data-link>
+              <span class="logo-memon">memon</span>
+              <i class="fa-solid fa-mobile-screen logo-icon"></i>
+              <span class="logo-phones">phones</span>
+            </a>
+            <p class="footer-about" id="footer-tagline">
+              Pakistan's trusted destination for 100% original PTA-approved smartphones with official warranty and express insured delivery.
+            </p>
+            <div class="social-links" id="footer-socials">
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="/shop" data-link>All Smartphones</a></li>
+              <li><a href="/collection/flagship-phones" data-link>Flagship Phones</a></li>
+              <li><a href="/collection/gaming-phones" data-link>Gaming Phones</a></li>
+              <li><a href="/collection/camera-masters" data-link>Camera Masters</a></li>
+              <li><a href="/collection/budget-phones" data-link>Budget Phones</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="/track" data-link>Track Your Order</a></li>
+              <li><a href="/account" data-link>Customer Account</a></li>
+              <li><a href="/cart" data-link>Shopping Bag</a></li>
+              <li><a href="/contact" data-link>Warranty &amp; PTA Help</a></li>
+              <li><a href="/admin">Admin</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul class="footer-contact-list" id="footer-contact-list">
+              <li><i class="fa-solid fa-location-dot"></i> <span>Star City Mall, Saddar, Karachi</span></li>
+              <li><i class="fa-solid fa-phone"></i> <span>+92 300 1234567</span></li>
+              <li><i class="fa-solid fa-envelope"></i> <span>support@memonphones.pk</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="container footer-bottom-inner">
+            <p class="copyright">© <span id="footer-year"></span> Memon Phones. All rights reserved.</p>
+            <div class="payment-icons">
+              <span>Cash on Delivery</span>
+              <span>Bank Transfer</span>
+              <span>Easypaisa · JazzCash</span>
+              <span>WhatsApp Pay</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+      <a href="/" data-link class="mbn-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="/shop" data-link class="mbn-item">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <span>Shop</span>
+      </a>
+      <a href="/track" data-link class="mbn-item">
+        <i class="fa-solid fa-truck-fast"></i>
+        <span>Track</span>
+      </a>
+      <button type="button" class="mbn-item" id="mbn-cart-btn">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Bag (<span id="mbn-cart-count">0</span>)</span>
+      </button>
+      <a href="/account" data-link class="mbn-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Account</span>
+      </a>
+    </nav>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Locomotive Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+    <!-- Modular Storefront JS -->
+    <script src="/js/api.js"></script>
+    <script src="/js/store.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/motion.js"></script>
+    <script src="/js/pages.js"></script>
+    <script src="/js/router.js"></script>
+  </body>
+</html>

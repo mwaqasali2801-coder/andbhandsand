@@ -1,0 +1,6 @@
+{
+  "name": "Memon Phones",
+  "description": "Premium smartphone storefront and full-stack e-commerce admin platform with real-time order updates, inventory tracking, and PKR checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
